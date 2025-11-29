@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom list</title>
+</head>
+<body>
+    <ul>
+        <li>Orange</li>
+        <li>Apple</li>
+        <li>Grapes</li>
+    </ul>
+    <button id="btn">Add Item</button>
+</body>
+<script>
+    const list = document.querySelector("ul");
+    const button = document.getElementById("btn");
+    let count = 0; 
+    button.addEventListener("click", function () {
+            count++;
+            const newList = document.createElement("li");
+            newList.textContent = "New Item";
+            if (count % 2 === 1) {
+                newList.style.fontWeight = "bold";
+                newList.style.color = "blue";
+            } else {
+                newList.style.fontStyle = "italic";
+                newList.style.color = "red";
+            }
+            list.appendChild(newList);
+        });
+</script>
+</html>

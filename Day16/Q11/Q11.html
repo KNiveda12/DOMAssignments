@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM demo</title>
+    <style>
+        .container {
+            padding: 10px;
+            border: 1px solid black;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="head">Hello World!</h1>
+        <p>Good Morning and Welcome to todays class.</p>
+        <p>Today we are going to discuss about DOM model.</p>
+        <p>Ok, then lets get started.</p>
+    </div>
+</body>
+<script>
+    const header = document.getElementById("head");
+    header.textContent = "Welcome to the DOM World!";
+    const para = document.getElementsByTagName("p");
+    for(let p of para) {
+    p.style.color="blue";
+    }
+    const division = document.querySelector(".container");
+    division.style.backgroundColor = "yellow";
+</script>
+</html>

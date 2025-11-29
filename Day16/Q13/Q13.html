@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Practice</title>
+    <style>
+        button {
+            background-color: blueviolet;
+            color: white;
+            padding: 10px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <div id="box" style="padding: 10px; border: 1px solid black;">
+        <p>This is the practice session of DOM</p>
+    </div>
+    <br>
+    <button id="btn1">Change Background</button>
+    <button id="btn2">Update Text</button>
+</body>
+<script>
+    
+    const box1 = document.getElementById("box");
+    function isValidColor(color) {
+            const s = new Option().style;
+            s.color = color;
+            return s.color !== "";
+        }
+        const button1 = document.getElementById("btn1");
+        button1.addEventListener("click", function() {
+        const color = prompt("Enter the color name you want: ");
+        if(color === null ) return;
+        if(isValidColor(color.trim())) {
+            box1.style.backgroundColor = color.trim();
+            box1.style.color = "white";
+        }
+        else {
+            alert("Invalid Color Name!");
+        }
+    });
+    document.getElementById("btn2").addEventListener("click",function() {
+        newText = prompt("Enter the new text: ");
+        if(newText === null) return;
+        if(newText.trim() === "") {
+            alert("Please enter some text!");
+        }
+        else {
+            box1.textContent = newText.trim();
+        }
+    });
+
+</script>
+</html>
