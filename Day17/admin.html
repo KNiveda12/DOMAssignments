@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>admin page</title>
+    <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+    <h1 style="text-align: center;">Book Management</h1>
+
+    
+    <div class="form-container">
+        <h3>Add New Book</h3>
+
+        <input type="text" id="title" placeholder="Book Title">
+        <input type="text" id="author" placeholder="Author Name">
+
+        <select id="category">
+            <option value="Fiction">Fiction</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Technical">Technical</option>
+        </select>
+
+        <button class="btn-add" onclick="addBook()">Add Book</button>
+    </div>
+
+    <div class="book-grid" id="bookGrid"></div>
+    <div class="controls">
+      <br> <button onclick="sortBooksAZ()">Sort Title A → Z</button><br>
+        <button onclick="sortBooksZA()">Sort Title Z → A</button><br>
+
+        <select id="filterCategory" onchange="filterBooks()" style="text-align: center;">
+            <option value="All">All</option>
+            <option value="Fiction">Fiction</option>
+            <option value="Comedy">Comedy</option>
+            <option value="Technical">Technical</option>
+        </select>
+    </div>
+</body>
+<script src="admin.js"></script>
+</html>
