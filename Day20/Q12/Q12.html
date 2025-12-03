@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paragraph</title>
+</head>
+<body>
+  <button onclick="addParagraph()">Add Paragraph</button>
+  <button onclick="removeParagraph()">Remove Last Paragraph</button>
+
+  <div id="container" style="margin-top: 20px;"></div>
+
+  <script>
+    const container = document.getElementById('container');
+
+    function addParagraph() {
+      const p = document.createElement('p');
+      p.textContent = "This is a new paragraph.";
+      container.appendChild(p);
+    }
+
+    function removeParagraph() {
+      const lastChild = container.lastElementChild;
+      if (lastChild) {
+        container.removeChild(lastChild);
+      }
+    }
+  </script>
+</body>
+</html>
